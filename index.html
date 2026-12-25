@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شَطْر</title>
+<meta name="description" content="اتجاه القبلة بلمسة واحدة، ويعمل بلا إنترنت.">
+<meta name="theme-color" content="#0d0c0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="شَطْر">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+:root{color-scheme:dark;--bg:#0d0c0b;--ink:#f6f1e6;--soft:#b3aa99;--dial:#191714;--line:#4a4336;--gold:#d8ab45;--on:#0d0c0b}
+body.ok{--bg:#d8ab45;--ink:#0d0c0b;--soft:#3b2e10;--dial:#e2ba5c;--line:#a57d25;--gold:#0d0c0b;--on:#f3d68f}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);height:100%}
+body{min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;transition:background-color .25s,color .25s;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+main{min-height:100vh;min-height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+nav{width:100%;display:flex;justify-content:space-between;align-items:center}
+nav button{min-width:72px}
+#mark{height:58px;color:var(--gold);display:block}
+#say{font-size:clamp(27px,8.4vw,38px);font-weight:700;line-height:1.3;min-height:1.3em}
+#sub{color:var(--soft);min-height:1.5em}
+.wrap{width:min(100%,46vh,370px);min-width:220px}
+#dialsvg{display:block;width:100%;height:auto;overflow:visible}
+.face{fill:var(--dial);stroke:var(--line);stroke-width:1.5}
+.tk{stroke:var(--soft);stroke-width:1.5}.tk.b{stroke:var(--ink);stroke-width:3}
+.c{font-size:21px;font-weight:600;fill:var(--soft);text-anchor:middle}.c.n{fill:var(--ink);font-weight:750}
+.ray{stroke:var(--gold);stroke-width:7;stroke-linecap:round}
+#q{display:none}.has #q{display:inline}
+.foot{width:100%;min-height:158px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;min-height:44px;padding:0 6px}
+.main{font-weight:700;border-radius:14px;min-height:54px;width:100%;max-width:340px;background:var(--gold);color:var(--on)}
+.link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
+[hidden]{display:none!important}
+#note{font-size:15px;max-width:38ch}#note:empty{display:none}
+#info,#note{text-wrap:balance}
+#info{font-size:14px;color:var(--soft)}
+dialog{margin:auto auto 0;width:100%;max-width:480px;max-height:88vh;overflow:auto;border:0;border-top:3px solid #d8ab45;border-radius:18px 18px 0 0;background:#191714;color:#f6f1e6;padding:22px 22px calc(18px + env(safe-area-inset-bottom));text-align:start}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{font-size:19px;margin-bottom:6px}
+dialog ol,dialog ul{padding-inline-start:1.3em;margin-bottom:18px}dialog li{margin:5px 0}
+dialog p{margin-bottom:18px}
+dialog .main{display:block;margin:auto;background:#d8ab45;color:#0d0c0b}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-height:700px){.foot{min-height:104px}#mark{height:46px}}
+@media (max-height:600px){.foot{min-height:44px;gap:4px}}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body>
+<main id="main">
+  <nav>
+    <button id="help"></button>
+    <svg id="mark" viewBox="-11.33 -6.80 13.04 10.91" role="img" aria-label="شَطْر"><path fill="currentColor" fill-rule="evenodd" d="M-4.500,-4.205L-3.465,-3.170L-2.430,-4.205L-3.465,-5.240ZM-0.360,-4.205L-1.395,-5.240L-2.430,-4.205L-1.395,-3.170ZM0.675,-3.170L1.710,-4.205L0.675,-5.240L-0.360,-4.205ZM-9.977,1.424L-9.972,1.412L-9.967,1.400L-9.959,1.389L-9.951,1.379L-9.941,1.371L-9.930,1.363L-9.918,1.358L-9.906,1.353L-9.893,1.351L-9.880,1.350L1.247,1.350L1.263,1.349L1.276,1.346L1.288,1.342L1.300,1.336L1.311,1.329L1.321,1.321L1.329,1.311L1.336,1.300L1.342,1.288L1.346,1.276L1.349,1.263L1.350,1.247L1.350,-2.347L1.349,-2.363L1.346,-2.376L1.342,-2.388L1.336,-2.400L1.329,-2.411L1.321,-2.421L1.311,-2.429L1.300,-2.436L1.288,-2.442L1.276,-2.446L1.263,-2.449L1.247,-2.450L0.103,-2.450L0.087,-2.449L0.074,-2.446L0.062,-2.442L0.050,-2.436L0.039,-2.429L0.029,-2.421L0.021,-2.411L0.014,-2.400L0.008,-2.388L0.004,-2.376L0.001,-2.363L0.000,-2.347L0.000,-0.100L-0.001,-0.087L-0.003,-0.074L-0.008,-0.062L-0.013,-0.050L-0.021,-0.039L-0.029,-0.029L-0.039,-0.021L-0.050,-0.013L-0.062,-0.008L-0.074,-0.003L-0.087,-0.001L-0.100,0.000L-0.620,0.000L-0.633,-0.001L-0.646,-0.003L-0.658,-0.008L-0.670,-0.013L-0.681,-0.021L-0.691,-0.029L-0.699,-0.039L-0.707,-0.050L-0.712,-0.062L-0.717,-0.074L-0.719,-0.087L-0.720,-0.100L-0.720,-2.347L-0.721,-2.363L-0.724,-2.376L-0.728,-2.388L-0.734,-2.400L-0.741,-2.411L-0.749,-2.421L-0.759,-2.429L-0.770,-2.436L-0.782,-2.442L-0.794,-2.446L-0.807,-2.449L-0.823,-2.450L-1.967,-2.450L-1.983,-2.449L-1.996,-2.446L-2.008,-2.442L-2.020,-2.436L-2.031,-2.429L-2.041,-2.421L-2.049,-2.411L-2.056,-2.400L-2.062,-2.388L-2.066,-2.376L-2.069,-2.363L-2.070,-2.347L-2.070,-0.100L-2.071,-0.087L-2.073,-0.074L-2.078,-0.062L-2.083,-0.050L-2.091,-0.039L-2.099,-0.029L-2.109,-0.021L-2.120,-0.013L-2.132,-0.008L-2.144,-0.003L-2.157,-0.001L-2.170,0.000L-2.690,0.000L-2.703,-0.001L-2.716,-0.003L-2.728,-0.008L-2.740,-0.013L-2.751,-0.021L-2.761,-0.029L-2.769,-0.039L-2.777,-0.050L-2.782,-0.062L-2.787,-0.074L-2.789,-0.087L-2.790,-0.100L-2.790,-2.347L-2.791,-2.363L-2.794,-2.376L-2.798,-2.388L-2.804,-2.400L-2.811,-2.411L-2.819,-2.421L-2.829,-2.429L-2.840,-2.436L-2.852,-2.442L-2.864,-2.446L-2.877,-2.449L-2.893,-2.450L-4.037,-2.450L-4.053,-2.449L-4.066,-2.446L-4.078,-2.442L-4.090,-2.436L-4.101,-2.429L-4.111,-2.421L-4.119,-2.411L-4.126,-2.400L-4.132,-2.388L-4.136,-2.376L-4.139,-2.363L-4.140,-2.347L-4.140,-0.100L-4.141,-0.087L-4.143,-0.074L-4.148,-0.062L-4.153,-0.050L-4.161,-0.039L-4.169,-0.029L-4.179,-0.021L-4.190,-0.013L-4.202,-0.008L-4.214,-0.003L-4.227,-0.001L-4.240,0.000L-4.760,0.000L-4.773,-0.001L-4.786,-0.003L-4.798,-0.008L-4.810,-0.013L-4.821,-0.021L-4.831,-0.029L-4.839,-0.039L-4.847,-0.050L-4.852,-0.062L-4.857,-0.074L-4.859,-0.087L-4.860,-0.100L-4.860,-2.497L-4.861,-2.513L-4.864,-2.526L-4.868,-2.538L-4.874,-2.550L-4.881,-2.561L-4.889,-2.571L-4.899,-2.579L-4.910,-2.586L-4.922,-2.592L-4.934,-2.596L-4.947,-2.599L-4.963,-2.600L-7.810,-2.600L-7.823,-2.601L-7.836,-2.603L-7.848,-2.608L-7.860,-2.613L-7.871,-2.621L-7.881,-2.629L-7.889,-2.639L-7.897,-2.650L-7.902,-2.662L-7.907,-2.674L-7.909,-2.687L-7.910,-2.700L-7.910,-6.697L-7.911,-6.713L-7.914,-6.726L-7.918,-6.738L-7.924,-6.750L-7.931,-6.761L-7.939,-6.771L-7.949,-6.779L-7.960,-6.786L-7.972,-6.792L-7.984,-6.796L-7.997,-6.799L-8.013,-6.800L-9.157,-6.800L-9.173,-6.799L-9.186,-6.796L-9.198,-6.792L-9.210,-6.786L-9.221,-6.779L-9.231,-6.771L-9.239,-6.761L-9.246,-6.750L-9.252,-6.738L-9.256,-6.726L-9.259,-6.713L-9.260,-6.697L-9.260,-0.100L-9.261,-0.087L-9.263,-0.074L-9.268,-0.062L-9.273,-0.050L-9.281,-0.039L-9.289,-0.029L-9.299,-0.021L-9.310,-0.013L-9.322,-0.008L-9.334,-0.003L-9.347,-0.001L-9.360,0.000L-11.227,0.000L-11.243,0.001L-11.256,0.004L-11.268,0.008L-11.280,0.014L-11.291,0.021L-11.301,0.029L-11.309,0.039L-11.316,0.050L-11.322,0.062L-11.326,0.074L-11.329,0.087L-11.330,0.103L-11.330,4.005L-11.329,4.022L-11.326,4.034L-11.322,4.047L-11.316,4.058L-11.309,4.069L-11.301,4.079L-11.291,4.088L-11.280,4.095L-11.268,4.101L-11.256,4.105L-11.243,4.108L-11.230,4.108L-11.217,4.108L-11.204,4.105L-11.192,4.101L-11.180,4.095L-11.169,4.088L-11.157,4.077L-10.012,2.932L-10.001,2.919L-9.994,2.908L-9.988,2.897L-9.984,2.884L-9.981,2.872L-9.980,2.855L-9.980,1.450L-9.979,1.437ZM-7.907,-1.176L-7.902,-1.188L-7.897,-1.200L-7.889,-1.211L-7.881,-1.221L-7.871,-1.229L-7.860,-1.237L-7.848,-1.242L-7.836,-1.247L-7.823,-1.249L-7.810,-1.250L-6.310,-1.250L-6.297,-1.249L-6.284,-1.247L-6.272,-1.242L-6.260,-1.237L-6.249,-1.229L-6.239,-1.221L-6.231,-1.211L-6.223,-1.200L-6.218,-1.188L-6.213,-1.176L-6.211,-1.163L-6.210,-1.150L-6.210,-0.100L-6.211,-0.087L-6.213,-0.074L-6.218,-0.062L-6.223,-0.050L-6.231,-0.039L-6.239,-0.029L-6.249,-0.021L-6.260,-0.013L-6.272,-0.008L-6.284,-0.003L-6.297,-0.001L-6.310,0.000L-7.810,0.000L-7.823,-0.001L-7.836,-0.003L-7.848,-0.008L-7.860,-0.013L-7.871,-0.021L-7.881,-0.029L-7.889,-0.039L-7.897,-0.050L-7.902,-0.062L-7.907,-0.074L-7.909,-0.087L-7.910,-0.100L-7.910,-1.150L-7.909,-1.163Z"/></svg>
+    <button id="lang"></button>
+  </nav>
+  <header><h1 id="say"></h1><p id="sub"></p></header>
+  <div class="wrap">
+    <svg id="dialsvg" viewBox="0 -28 400 432" role="img">
+      <circle class="face" cx="200" cy="200" r="196"/>
+      <g id="dial"><g id="ticks"></g>
+        <g id="q">
+          <line class="ray" x1="200" y1="200" x2="200" y2="96"/>
+          <g transform="translate(200 56)">
+            <path d="M0-34 30-21V22L0 32-30 22V-21Z" fill="#0d0c0b" stroke="#d8ab45" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M0-21 30-10V-2L0-13-30-2V-10Z" fill="#d8ab45"/><path d="M0-13V32" stroke="#d8ab45" stroke-width="2.5"/>
+          </g>
+        </g>
+      </g>
+      <circle cx="200" cy="200" r="11" fill="var(--gold)"/>
+      <path d="M200 1 L183 -26 L217 -26 Z" fill="var(--ink)"/>
+    </svg>
+  </div>
+  <div class="foot">
+    <p id="note" role="status"></p>
+    <button id="start" class="main" hidden></button>
+    <button id="retry" class="link" hidden></button>
+    <button id="install" class="link" hidden></button>
+    <p id="info"></p>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+<dialog id="sheet"><div id="sheetbody"></div><button class="main" id="close"></button></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), R=Math.PI/180, mod=(a,n=360)=>((a%n)+n)%n, diff=a=>mod(a+180)-180;
+const KAABA={lat:21.422487,lon:39.826206};
+
+/* Great-circle bearing (degrees from true north) and distance (km) */
+function qibla(lat,lon){
+  const a=lat*R,b=KAABA.lat*R,d=(KAABA.lon-lon)*R;
+  const h=Math.sin((b-a)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin(d/2)**2;
+  return{bearing:mod(Math.atan2(Math.sin(d),Math.cos(a)*Math.tan(b)-Math.sin(a)*Math.cos(d))/R),km:2*6371.0088*Math.asin(Math.min(1,Math.sqrt(h)))};
+}
+/* World Magnetic Model 2025 (NOAA/NCEI, public domain): magnetic declination, degrees east */
+const W={"g":[0,-29351.8,-1410.8,-2556.6,2951.1,1649.3,1361,-2404.1,1243.8,453.6,895,799.5,55.7,-281.1,12.1,-233.2,368.9,187.2,-138.7,-142,20.9,64.4,63.8,76.9,-115.7,-40.9,14.9,-60.7,79.5,-77,-8.8,59.3,15.8,2.5,-11.1,14.2,23.2,10.8,-17.5,2,-21.7,16.9,15,-16.8,0.9,4.6,7.8,3,-0.2,-2.5,-13.1,2.4,8.6,-8.7,-12.9,-1.3,-6.4,0.2,2,-1,-0.6,-0.9,1.5,0.9,-2.7,-3.9,2.9,-1.5,-2.5,2.4,-0.6,-0.1,-0.6,-0.1,1.1,-1,-0.2,2.6,-2,-0.2,0.3,1.2,-1.3,0.6,0.6,0.5,-0.1,-0.4,-0.2,-1.3,-0.7],"h":[0,0,4545.4,0,-3133.6,-815.1,0,-56.6,237.5,-549.5,0,278.6,-133.9,212,-375.6,0,45.4,220.2,-122.9,43,106.1,0,-18.4,16.8,48.8,-59.8,10.9,72.7,0,-48.9,-14.4,-1,23.4,-7.4,-25.1,-2.3,0,7.1,-12.6,11.4,-9.7,12.7,0.7,-5.2,3.9,0,-24.8,12.2,8.3,-3.3,-5.2,7.2,-0.6,0.8,10,0,3.3,0,2.4,5.3,-9.1,0.4,-4.2,-3.8,0.9,-9.1,0,0,2.9,-0.6,0.2,0.5,-0.3,-1.2,-1.7,-2.9,-1.8,-2.3,0,-1.3,0.7,1,-1.4,0,0.6,-0.1,0.8,0.1,-1,0.1,0.2],"dg":[0,12,9.7,-11.6,-5.2,-8,-1.3,-4.2,0.4,-15.6,-1.6,-2.4,-6,5.6,-7,0.6,1.4,0,0.6,2.2,0.9,-0.2,-0.4,0.9,1.2,-0.9,0.3,0.9,0,-0.1,-0.1,0.5,-0.1,-0.8,-0.8,0.8,-0.1,0.2,0,0.5,-0.1,0.3,0.2,0,0.2,0,-0.1,0.1,0.3,-0.3,0,0.3,-0.1,0.1,-0.1,0.1,0,0.1,0.1,0,-0.3,0,-0.1,-0.1,0,0,0,0,0,0,0,-0.1,0,0,-0.1,-0.1,-0.1,-0.1,0,0,0,0,0,0,0.1,0,0,0,-0.1,0,-0.1],"dh":[0,0,-21.5,0,-27.7,-12.1,0,4,-0.3,-4.1,0,-1.1,4.1,1.6,-4.4,0,-0.5,2.2,0.4,1.7,1.9,0,0.3,-1.6,-0.4,0.9,0.7,0.9,0,0.6,0.5,-0.8,0,-1,0.6,-0.2,0,-0.2,0.5,-0.4,0.4,-0.5,-0.6,0.3,0.2,0,-0.3,0.3,-0.3,0.3,0.2,-0.1,-0.2,0.4,0.1,0,0,0,-0.2,0.1,-0.1,0.1,0,-0.1,0.2,0,0,0,0.1,0,0.1,0,0,0.1,0,0,0,0,0,0,0,-0.1,0.1,0,0,0,0,0,0,0,-0.1]};
+function declination(lat,lon,date=new Date()){
+  const y=date.getUTCFullYear(),t=y+(date-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))-2025;
+  lat=Math.max(-89.99,Math.min(89.99,lat));
+  const f=lat*R,l=lon*R,e2=.00669437999014,N=6378.137/Math.sqrt(1-e2*Math.sin(f)**2);
+  const p=N*Math.cos(f),z=N*(1-e2)*Math.sin(f),r=Math.hypot(p,z),c=z/r,s=p/r;
+  const P=[[1]],D=[[0]];let X=0,Y=0,Z=0;
+  for(let n=1;n<=12;n++){P[n]=[];D[n]=[];
+    for(let m=0;m<=n;m++){
+      if(m===n){const k=n===1?1:Math.sqrt(1-1/(2*n));P[n][n]=k*s*P[n-1][n-1];D[n][n]=k*(s*D[n-1][n-1]+c*P[n-1][n-1]);}
+      else{const k=Math.sqrt(n*n-m*m),j=m<n-1?Math.sqrt((n-1)**2-m*m):0;
+        P[n][m]=((2*n-1)*c*P[n-1][m]-(j?j*P[n-2][m]:0))/k;
+        D[n][m]=((2*n-1)*(c*D[n-1][m]-s*P[n-1][m])-(j?j*D[n-2][m]:0))/k;}
+      const i=n*(n+1)/2+m,g=W.g[i]+t*W.dg[i],h=W.h[i]+t*W.dh[i],q=(6371.2/r)**(n+2),C=Math.cos(m*l),S=Math.sin(m*l);
+      X+=q*(g*C+h*S)*D[n][m];Y+=q*m*(g*S-h*C)*P[n][m]/s;Z-=q*(n+1)*(g*C+h*S)*P[n][m];
+    }}
+  const u=Math.asin(c)-f;
+  return Math.atan2(Y,X*Math.cos(u)-Z*Math.sin(u))/R;
+}
+
+
+/* Text */
+const T={
+ar:{other:"English",code:"ar-EG",help:"مساعدة",nesw:["شمال","شرق","جنوب","غرب"],dial:"بوصلة تبيّن اتجاه القبلة",
+ dirs:["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"],
+ find:"حدّد القبلة",hello:"اتجاه القبلة",helloSub:"موقعك لا يغادر هاتفك",compass:"شغّل البوصلة",
+ wait:"جارٍ تحديد موقعك…",waitSub:"قد يستغرق دقيقة بلا إنترنت",need:"نحتاج إلى موقعك",
+ from:n=>`${n}° من الشمال`,face:d=>`القبلة نحو ${d}`,right:n=>`استدر يمينًا ${n}°`,left:n=>`استدر يسارًا ${n}°`,until:"حتى تصل الكعبة إلى المؤشر",
+ ok:"أنت باتجاه القبلة",okSub:"اثبت على هذا الاتجاه",near:"الاتجاه تقريبي",
+ flat:"أمسك الهاتف مستويًا، كأنك تحمل صينية.",weak:"قراءة البوصلة ضعيفة. ابتعد عن المعادن وحرّك الهاتف على شكل الرقم 8 بالإنجليزية.",
+ noLoc:"هذا المتصفح لا يدعم تحديد الموقع.",denied:"الوصول إلى الموقع مغلق. اسمح به من إعدادات الهاتف، ثم أعد المحاولة.",noGps:"لا توجد إشارة GPS بعد. اقترب من نافذة أو اخرج، ثم أعد المحاولة.",
+ saved:a=>`نستخدم آخر موقع محفوظ (${a}).`,updating:"جارٍ التحديث.",refused:"لم يُسمح باستخدام البوصلة. أغلق التطبيق تمامًا وافتحه من جديد، ثم اختر السماح.",
+ none:"لا توجد بوصلة في هذا الجهاز. اعرف جهة الشمال بطريقة أخرى، ثم استخدم الزاوية أعلاه.",
+ retry:"أعد تحديد موقعي",install:"أضف شَطْر إلى الشاشة الرئيسية",q:n=>`القبلة ${n}°`,km:n=>`${n} كم إلى مكة`,err:n=>`هامش البوصلة ${n}°`,ready:"جاهز بلا إنترنت",close:"تم",
+ calH:"لقراءة أدق",cal:["أمسك الهاتف مستويًا.","ابتعد عن المعادن والسيارات والأغطية المغناطيسية.","حرّك الهاتف في الهواء على شكل الرقم 8 بالإنجليزية عدة مرات."],
+ insH:"أضفه إلى شاشتك الرئيسية",ios:["افتح هذه الصفحة في Safari.","اضغط زر المشاركة.","اختر «إضافة إلى الشاشة الرئيسية»."],and:["افتح قائمة المتصفح.","اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."],insEnd:"افتحه من الأيقونة مرة واحدة وأنت متصل، وبعدها يعمل بلا إنترنت.",
+ prH:"خصوصيتك",pr:"يُحسب الاتجاه على هاتفك. لا نرسل موقعك إلى أي جهة. بلا حساب ولا إعلانات ولا تتبّع."},
+en:{other:"العربية",code:"en",help:"Help",nesw:["N","E","S","W"],dial:"Compass showing the Qibla direction",
+ dirs:["north","north-east","east","south-east","south","south-west","west","north-west"],
+ find:"Find the Qibla",hello:"Qibla direction",helloSub:"Your location stays on your phone",compass:"Turn on compass",
+ wait:"Finding you…",waitSub:"This can take a minute without internet",need:"Location needed",
+ from:n=>`${n}° from north`,face:d=>`The Qibla is to the ${d}`,right:n=>`Turn right ${n}°`,left:n=>`Turn left ${n}°`,until:"Until the Kaaba reaches the pointer",
+ ok:"Facing the Qibla",okSub:"Hold this direction",near:"Direction is approximate",
+ flat:"Hold the phone flat, like a tray.",weak:"Weak compass reading. Move away from metal and wave the phone in a figure 8.",
+ noLoc:"This browser can't share your location.",denied:"Location is turned off. Allow it in your phone's settings, then try again.",noGps:"No GPS signal yet. Move near a window or outside, then try again.",
+ saved:a=>`Using your last saved location (${a}).`,updating:"Updating.",refused:"Compass access was refused. Close the app fully, reopen it, then tap Allow.",
+ none:"This device has no compass. Find north another way, then use the angle above.",
+ retry:"Find my location again",install:"Add شَطْر to your Home Screen",q:n=>`Qibla ${n}°`,km:n=>`${n} km to Makkah`,err:n=>`Compass within ${n}°`,ready:"Ready offline",close:"Done",
+ calH:"For a better reading",cal:["Hold the phone flat.","Move away from metal, cars and magnetic cases.","Wave the phone in a figure 8 a few times."],
+ insH:"Add it to your Home Screen",ios:["Open this page in Safari.","Tap the Share button.","Choose Add to Home Screen."],and:["Open the browser menu.","Choose Add to Home screen or Install app."],insEnd:"Open it from the icon once while online. After that it works offline.",
+ prH:"Your privacy",pr:"The direction is worked out on your phone. Your location is never sent anywhere. No account, ads or tracking."}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let lang=store.get("shatr-lang")==="en"?"en":"ar",L=T[lang];
+const num=n=>Math.round(n).toLocaleString(L.code);
+const set=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+
+let pos=null,fresh=false,locErr="",locating=false,Q=null,dec=0,target=null,shown=null,acc=null,flat=true,aligned=false,asked=false,gotCompass=false,refused=false,needTap=false,offline=false,lastEvt=0,watch=null,installEvt=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const phone=ios||/Android/.test(navigator.userAgent);
+
+function setLang(l){
+  lang=l;L=T[l];document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  let t="";for(let a=0;a<360;a+=5){const b=a%30===0;t+=`<line class="tk${b?" b":""}" x1="200" y1="10" x2="200" y2="${b?26:19}" transform="rotate(${a} 200 200)"/>`}
+  L.nesw.forEach((c,i)=>t+=`<text class="c${i?"":" n"}" x="200" y="128" transform="rotate(${i*90} 200 200)">${c}</text>`);$("ticks").innerHTML=t;
+  $("dialsvg").setAttribute("aria-label",L.dial);
+  $("lang").textContent=L.other;$("lang").lang=l==="ar"?"en":"ar";$("help").textContent=L.help;$("retry").textContent=L.retry;$("install").textContent=L.install;$("close").textContent=L.close;
+  const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  $("sheetbody").innerHTML=(standalone?"":`<section id="ins"><h2>${L.insH}</h2><ol>${li(ios?L.ios:L.and)}</ol><p>${L.insEnd}</p></section>`)+`<section id="cal"><h2>${L.calH}</h2><ul>${li(L.cal)}</ul></section><h2>${L.prH}</h2><p>${L.pr}</p>`;
+  render();
+}
+
+/* Location */
+function setPos(p,isFresh){pos=p;fresh=isFresh;Q=qibla(p.lat,p.lon);dec=declination(p.lat,p.lon);document.body.classList.add("has");$("q").setAttribute("transform",`rotate(${Q.bearing} 200 200)`);render()}
+function locate(){
+  if(!navigator.geolocation){locErr="noLoc";return render()}
+  if(watch!==null)navigator.geolocation.clearWatch(watch);
+  locErr="";locating=true;
+  watch=navigator.geolocation.watchPosition(g=>{
+    const p={lat:g.coords.latitude,lon:g.coords.longitude,t:Date.now()};
+    locErr="";store.set("qibla-pos",p);setPos(p,true);
+  },e=>{locErr=e.code===1?"denied":"noGps";render()},{enableHighAccuracy:true,maximumAge:60000,timeout:60000});
+  render();
+}
+function age(t){
+  const m=Math.max(0,(Date.now()-t)/6e4),f=new Intl.RelativeTimeFormat(L.code,{numeric:"auto"});
+  return m<60?f.format(-Math.round(m),"minute"):m<1440?f.format(-Math.round(m/60),"hour"):f.format(-Math.round(m/1440),"day");
+}
+
+/* Compass */
+const angle=()=>screen.orientation?.angle??mod(window.orientation||0);
+function feed(magnetic,e){
+  lastEvt=Date.now();gotCompass=true;needTap=refused=false;
+  flat=Math.abs(e.beta||0)<55&&Math.abs(e.gamma||0)<55;
+  target=mod(magnetic+angle());
+}
+function onIOS(e){if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading)){acc=e.webkitCompassAccuracy;feed(e.webkitCompassHeading,e)}}
+function onAbs(e){if(e.absolute&&e.alpha!==null&&typeof e.webkitCompassHeading!=="number")feed(360-e.alpha,e)}
+addEventListener("deviceorientation",onIOS);addEventListener("deviceorientationabsolute",onAbs);
+const DO=window.DeviceOrientationEvent;
+async function startCompass(tap){
+  if(DO&&typeof DO.requestPermission==="function"){
+    try{const r=await DO.requestPermission();refused=r!=="granted";needTap=refused&&!gotCompass}catch{needTap=!gotCompass}
+  }
+  if(!needTap)setTimeout(()=>{asked=true;render()},2500);
+  render();
+}
+/* One tap asks for both permissions */
+function begin(){const c=needTap||!locating;if(c)startCompass(true);if(!locating)locate()}
+
+function render(){
+  let note="",S,U="",btn="";
+  const live=gotCompass&&Date.now()-lastEvt<4000,weak=acc!==null&&(acc<0||acc>25),was=aligned;aligned=false;
+  if(!Q){
+    if(locErr)S=L.need;
+    else if(locating){S=L.wait;U=L.waitSub}
+    else{S=L.hello;U=L.helloSub;btn=L.find}
+  }else if(!live||shown===null){S=L.from(num(Q.bearing%360));U=L.face(L.dirs[Math.round(Q.bearing/45)%8])}
+  else{
+    const d=diff(Q.bearing-dec-shown),near=Math.abs(d)<=(was?5:3);
+    aligned=flat&&!weak&&near;
+    if(aligned){S=L.ok;U=L.okSub;if(!was){navigator.vibrate?.(60);set($("live"),L.ok)}}
+    else if(near){S=L.near}
+    else{S=(d>0?L.right:L.left)(num(Math.max(1,Math.abs(d))));U=L.until}
+    if(!aligned&&was)set($("live"),"");
+    note=!flat?L.flat:weak?L.weak:"";
+  }
+  if(!btn&&needTap&&Q)btn=L.compass;
+  if(!note&&pos&&!fresh)note=L.saved(age(pos.t||Date.now()))+" "+(locErr?L[locErr]:L.updating);
+  else if(!note&&locErr)note=L[locErr];
+  if(Q&&refused&&needTap)note=L.refused;
+  if(!note&&Q&&asked&&!gotCompass&&!needTap)note=L.none;
+  set($("say"),S);set($("sub"),U);set($("note"),note);
+  set($("start"),btn);$("start").hidden=!btn;
+  document.body.classList.toggle("ok",aligned);
+  $("retry").hidden=!locErr;
+  $("install").hidden=standalone||!phone||!!locErr||!!note||!!btn||!Q;
+  set($("info"),[Q&&L.q(num(Q.bearing%360)),Q&&L.km(num(Q.km)),live&&acc>0&&!weak&&L.err(num(acc)),offline&&L.ready].filter(Boolean).slice(0,4).join("  ·  "));
+}
+let last=0,prev=performance.now();
+function frame(now){
+  const dt=Math.min(100,now-prev);prev=now;
+  if(target!==null){shown=shown===null?target:shown+diff(target-shown)*(1-Math.exp(-dt/110));$("dial").setAttribute("transform",`rotate(${-(shown+dec)} 200 200)`)}
+  if(now-last>100){last=now;render()}
+  requestAnimationFrame(frame);
+}
+
+function openSheet(id){$("sheet").showModal();$("sheet").scrollTop=0;if(id&&$(id))$(id).scrollIntoView()}
+$("help").onclick=()=>openSheet("cal");
+$("install").onclick=async()=>{if(installEvt){installEvt.prompt();installEvt=null}else openSheet("ins")};
+$("close").onclick=()=>$("sheet").close();
+$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
+$("lang").onclick=()=>{const l=lang==="ar"?"en":"ar";store.set("shatr-lang",l);setLang(l)};
+$("retry").onclick=locate;
+/* The whole screen is the button, so there's nothing to aim for */
+document.addEventListener("click",e=>{if(e.target.closest("nav,dialog,#retry,#install"))return;if(needTap||!locating)begin()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e});
+document.addEventListener("visibilitychange",()=>{if(!locating)return;if(!document.hidden)locate();else if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;fresh=false}});
+
+setLang(lang);
+const saved=store.get("qibla-pos");
+if(saved&&isFinite(saved.lat)&&isFinite(saved.lon)){setPos(saved,false);locate();startCompass()}
+else navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state==="granted"&&!locating){locate();startCompass()}}).catch(()=>{});
+requestAnimationFrame(frame);
+
+if("serviceWorker"in navigator&&isSecureContext){
+  navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{offline=true;render()}).catch(()=>{});
+  navigator.storage?.persist?.().catch(()=>{});
+}
+</script>
+</body>
+</html>
