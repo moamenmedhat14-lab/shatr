@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O6S4ybiErz4np4NWUggrJcyFNH069tXtGb0VRTutOuA='; style-src 'sha256-EkaPrxqw0AZrQAXWhRhRUD/XhDSfyH+XEU+Ai0c9DoM='; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kmqL3A0Fu6pvJwVs8uT2ZhmQv4o6R1FqVWsP9EIvqhM='; style-src 'sha256-/+C2Na8fd3oLUb3+aUxDL6FkFvjmaFoaocFiEpTf/8g='; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شَطْر</title>
@@ -39,6 +39,25 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;min-he
 .main{font-weight:700;border-radius:14px;min-height:54px;width:100%;max-width:340px;background:var(--gold);color:var(--on)}
 .link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
+body.sun{--bg:#ffe894;--ink:#1d1706;--soft:#5c4c14;--dial:#fff3c2;--line:#c9ab45;--gold:#1d1706;--on:#ffe894}
+body.moon{--bg:#1c2947;--ink:#f1f4fb;--soft:#b7c3de;--dial:#24345a;--line:#4e6293;--gold:#f1f4fb;--on:#1c2947}
+.sky .wrap{width:min(80%,37vh,310px);min-width:190px}
+#skyicon,#beam,#aim,#head,#bigicon,#when{display:none}
+#sub,#guidetitle{text-wrap:balance}
+.sky #ptr{display:none}.sky #skyicon{display:inline;color:var(--ink)}
+.align #skyicon.s,.wait #bigicon.s{color:#ffd84d}.align #skyicon.m{color:#e6ecfa}
+.align #q{opacity:.28}.align .c{display:none}.align.usesun #beam,.align.usemoon #aim,.done #head{display:inline}
+.wait .wrap{display:none}.wait #bigicon{display:block;width:140px;height:140px;margin:0 auto 14px;color:#8f98ab}
+.wait #when{display:block;margin:22px auto 0;padding:14px 30px;border-block:1px solid var(--line);width:max-content;max-width:100%}
+#when span{display:block;color:var(--soft)}#when b{display:block;font-size:38px;line-height:1.3;color:var(--gold)}
+.row{display:flex;gap:34px;justify-content:center}
+#guide{margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0;background:#0d0c0b;padding:calc(22px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom))}
+#guide>div{max-width:440px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+#guide header p{margin:0;color:#b3aa99}#guide h2{font-size:27px;line-height:1.35;margin:0}
+#guide ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+#guide li{display:flex;align-items:center;gap:16px;margin:0;font-size:18px}#guide li b{display:block;color:#d8ab45}
+#guide li svg{flex:none;width:min(36vw,140px);height:auto;background:#242019;border-radius:14px}
+#guide .tip{margin:0 0 10px;text-align:center;font-weight:600;color:#ffd84d}
 button:disabled{opacity:.75;text-decoration:none;cursor:default}
 [hidden]{display:none!important}
 #note{font-size:15px;max-width:38ch}#note:empty{display:none}
@@ -63,13 +82,13 @@ dialog .main{display:block;margin:auto;background:#d8ab45;color:#0d0c0b}
     <svg id="mark" viewBox="-11.33 -6.80 13.04 10.91" role="img" aria-label="شَطْر"><path fill="currentColor" fill-rule="evenodd" d="M-4.500,-4.205L-3.465,-3.170L-2.430,-4.205L-3.465,-5.240ZM-0.360,-4.205L-1.395,-5.240L-2.430,-4.205L-1.395,-3.170ZM0.675,-3.170L1.710,-4.205L0.675,-5.240L-0.360,-4.205ZM-9.977,1.424L-9.972,1.412L-9.967,1.400L-9.959,1.389L-9.951,1.379L-9.941,1.371L-9.930,1.363L-9.918,1.358L-9.906,1.353L-9.893,1.351L-9.880,1.350L1.247,1.350L1.263,1.349L1.276,1.346L1.288,1.342L1.300,1.336L1.311,1.329L1.321,1.321L1.329,1.311L1.336,1.300L1.342,1.288L1.346,1.276L1.349,1.263L1.350,1.247L1.350,-2.347L1.349,-2.363L1.346,-2.376L1.342,-2.388L1.336,-2.400L1.329,-2.411L1.321,-2.421L1.311,-2.429L1.300,-2.436L1.288,-2.442L1.276,-2.446L1.263,-2.449L1.247,-2.450L0.103,-2.450L0.087,-2.449L0.074,-2.446L0.062,-2.442L0.050,-2.436L0.039,-2.429L0.029,-2.421L0.021,-2.411L0.014,-2.400L0.008,-2.388L0.004,-2.376L0.001,-2.363L0.000,-2.347L0.000,-0.100L-0.001,-0.087L-0.003,-0.074L-0.008,-0.062L-0.013,-0.050L-0.021,-0.039L-0.029,-0.029L-0.039,-0.021L-0.050,-0.013L-0.062,-0.008L-0.074,-0.003L-0.087,-0.001L-0.100,0.000L-0.620,0.000L-0.633,-0.001L-0.646,-0.003L-0.658,-0.008L-0.670,-0.013L-0.681,-0.021L-0.691,-0.029L-0.699,-0.039L-0.707,-0.050L-0.712,-0.062L-0.717,-0.074L-0.719,-0.087L-0.720,-0.100L-0.720,-2.347L-0.721,-2.363L-0.724,-2.376L-0.728,-2.388L-0.734,-2.400L-0.741,-2.411L-0.749,-2.421L-0.759,-2.429L-0.770,-2.436L-0.782,-2.442L-0.794,-2.446L-0.807,-2.449L-0.823,-2.450L-1.967,-2.450L-1.983,-2.449L-1.996,-2.446L-2.008,-2.442L-2.020,-2.436L-2.031,-2.429L-2.041,-2.421L-2.049,-2.411L-2.056,-2.400L-2.062,-2.388L-2.066,-2.376L-2.069,-2.363L-2.070,-2.347L-2.070,-0.100L-2.071,-0.087L-2.073,-0.074L-2.078,-0.062L-2.083,-0.050L-2.091,-0.039L-2.099,-0.029L-2.109,-0.021L-2.120,-0.013L-2.132,-0.008L-2.144,-0.003L-2.157,-0.001L-2.170,0.000L-2.690,0.000L-2.703,-0.001L-2.716,-0.003L-2.728,-0.008L-2.740,-0.013L-2.751,-0.021L-2.761,-0.029L-2.769,-0.039L-2.777,-0.050L-2.782,-0.062L-2.787,-0.074L-2.789,-0.087L-2.790,-0.100L-2.790,-2.347L-2.791,-2.363L-2.794,-2.376L-2.798,-2.388L-2.804,-2.400L-2.811,-2.411L-2.819,-2.421L-2.829,-2.429L-2.840,-2.436L-2.852,-2.442L-2.864,-2.446L-2.877,-2.449L-2.893,-2.450L-4.037,-2.450L-4.053,-2.449L-4.066,-2.446L-4.078,-2.442L-4.090,-2.436L-4.101,-2.429L-4.111,-2.421L-4.119,-2.411L-4.126,-2.400L-4.132,-2.388L-4.136,-2.376L-4.139,-2.363L-4.140,-2.347L-4.140,-0.100L-4.141,-0.087L-4.143,-0.074L-4.148,-0.062L-4.153,-0.050L-4.161,-0.039L-4.169,-0.029L-4.179,-0.021L-4.190,-0.013L-4.202,-0.008L-4.214,-0.003L-4.227,-0.001L-4.240,0.000L-4.760,0.000L-4.773,-0.001L-4.786,-0.003L-4.798,-0.008L-4.810,-0.013L-4.821,-0.021L-4.831,-0.029L-4.839,-0.039L-4.847,-0.050L-4.852,-0.062L-4.857,-0.074L-4.859,-0.087L-4.860,-0.100L-4.860,-2.497L-4.861,-2.513L-4.864,-2.526L-4.868,-2.538L-4.874,-2.550L-4.881,-2.561L-4.889,-2.571L-4.899,-2.579L-4.910,-2.586L-4.922,-2.592L-4.934,-2.596L-4.947,-2.599L-4.963,-2.600L-7.810,-2.600L-7.823,-2.601L-7.836,-2.603L-7.848,-2.608L-7.860,-2.613L-7.871,-2.621L-7.881,-2.629L-7.889,-2.639L-7.897,-2.650L-7.902,-2.662L-7.907,-2.674L-7.909,-2.687L-7.910,-2.700L-7.910,-6.697L-7.911,-6.713L-7.914,-6.726L-7.918,-6.738L-7.924,-6.750L-7.931,-6.761L-7.939,-6.771L-7.949,-6.779L-7.960,-6.786L-7.972,-6.792L-7.984,-6.796L-7.997,-6.799L-8.013,-6.800L-9.157,-6.800L-9.173,-6.799L-9.186,-6.796L-9.198,-6.792L-9.210,-6.786L-9.221,-6.779L-9.231,-6.771L-9.239,-6.761L-9.246,-6.750L-9.252,-6.738L-9.256,-6.726L-9.259,-6.713L-9.260,-6.697L-9.260,-0.100L-9.261,-0.087L-9.263,-0.074L-9.268,-0.062L-9.273,-0.050L-9.281,-0.039L-9.289,-0.029L-9.299,-0.021L-9.310,-0.013L-9.322,-0.008L-9.334,-0.003L-9.347,-0.001L-9.360,0.000L-11.227,0.000L-11.243,0.001L-11.256,0.004L-11.268,0.008L-11.280,0.014L-11.291,0.021L-11.301,0.029L-11.309,0.039L-11.316,0.050L-11.322,0.062L-11.326,0.074L-11.329,0.087L-11.330,0.103L-11.330,4.005L-11.329,4.022L-11.326,4.034L-11.322,4.047L-11.316,4.058L-11.309,4.069L-11.301,4.079L-11.291,4.088L-11.280,4.095L-11.268,4.101L-11.256,4.105L-11.243,4.108L-11.230,4.108L-11.217,4.108L-11.204,4.105L-11.192,4.101L-11.180,4.095L-11.169,4.088L-11.157,4.077L-10.012,2.932L-10.001,2.919L-9.994,2.908L-9.988,2.897L-9.984,2.884L-9.981,2.872L-9.980,2.855L-9.980,1.450L-9.979,1.437ZM-7.907,-1.176L-7.902,-1.188L-7.897,-1.200L-7.889,-1.211L-7.881,-1.221L-7.871,-1.229L-7.860,-1.237L-7.848,-1.242L-7.836,-1.247L-7.823,-1.249L-7.810,-1.250L-6.310,-1.250L-6.297,-1.249L-6.284,-1.247L-6.272,-1.242L-6.260,-1.237L-6.249,-1.229L-6.239,-1.221L-6.231,-1.211L-6.223,-1.200L-6.218,-1.188L-6.213,-1.176L-6.211,-1.163L-6.210,-1.150L-6.210,-0.100L-6.211,-0.087L-6.213,-0.074L-6.218,-0.062L-6.223,-0.050L-6.231,-0.039L-6.239,-0.029L-6.249,-0.021L-6.260,-0.013L-6.272,-0.008L-6.284,-0.003L-6.297,-0.001L-6.310,0.000L-7.810,0.000L-7.823,-0.001L-7.836,-0.003L-7.848,-0.008L-7.860,-0.013L-7.871,-0.021L-7.881,-0.029L-7.889,-0.039L-7.897,-0.050L-7.902,-0.062L-7.907,-0.074L-7.909,-0.087L-7.910,-0.100L-7.910,-1.150L-7.909,-1.163Z"/></svg>
     <button id="lang"></button>
   </nav>
-  <header><h1 id="say"></h1><p id="sub"></p></header>
+  <header><svg id="bigicon" viewBox="-22 -22 44 44" aria-hidden="true"></svg><h1 id="say"></h1><p id="sub"></p><p id="when"><span id="whenlab"></span><b id="whentime"></b></p></header>
   <div class="wrap">
     <svg id="dialsvg" viewBox="0 -28 400 432" role="img">
       <circle class="face" cx="200" cy="200" r="196"/>
       <g id="dial"><g id="ticks"></g>
         <g id="q">
-          <line class="ray" x1="200" y1="200" x2="200" y2="96"/>
+          <line class="ray" x1="200" y1="200" x2="200" y2="96"/><path id="head" d="M200 98l-17 27h34z" fill="var(--gold)" stroke="var(--gold)" stroke-width="6" stroke-linejoin="round"/>
           <g transform="translate(200 56)">
             <path d="M0-34 30-21V22L0 32-30 22V-21Z" fill="#0d0c0b" stroke="#d8ab45" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M0-21 30-10V-2L0-13-30-2V-10Z" fill="#d8ab45"/><path d="M0-13V32" stroke="#d8ab45" stroke-width="2.5"/>
@@ -77,12 +96,16 @@ dialog .main{display:block;margin:auto;background:#d8ab45;color:#0d0c0b}
         </g>
       </g>
       <circle cx="200" cy="200" r="11" fill="var(--gold)"/>
-      <path d="M200 1 L183 -26 L217 -26 Z" fill="var(--ink)"/>
+      <path id="ptr" d="M200 1 L183 -26 L217 -26 Z" fill="var(--ink)"/>
+      <g id="beam"><path d="M200 6V394" stroke="#ffd84d" stroke-width="16" opacity=".2"/><path d="M200 6V394" stroke="#ffd84d" stroke-width="3" stroke-dasharray="10 9"/></g>
+      <g id="aim"><path d="M200 200V44" stroke="#e6ecfa" stroke-width="4" stroke-dasharray="10 9"/><path d="M200 14l-15 26h30z" fill="#e6ecfa"/></g>
+      <g id="skyicon" transform="translate(200 -44) scale(1.55)"></g>
     </svg>
   </div>
   <div class="foot">
     <p id="note" role="status"></p>
     <button id="start" class="main" hidden></button>
+    <div class="row" id="skylinks" hidden><button id="unseen" class="link"></button><button id="how" class="link"></button></div>
     <button id="retry" class="link" hidden></button>
     <button id="install" class="link" hidden></button>
     <p id="info"></p>
@@ -90,6 +113,7 @@ dialog .main{display:block;margin:auto;background:#d8ab45;color:#0d0c0b}
   <p id="live" class="sr" aria-live="polite"></p>
 </main>
 <dialog id="sheet"><div id="sheetbody"></div><button class="main" id="close"></button></dialog>
+<dialog id="guide" aria-labelledby="guidetitle"><div><header><p id="guidewhy"></p><h2 id="guidetitle"></h2></header><ol id="guidesteps"></ol><div><p class="tip" id="guidetip"></p><button class="main" id="guidego"></button></div></div></dialog>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), R=Math.PI/180, mod=(a,n=360)=>((a%n)+n)%n, diff=a=>mod(a+180)-180;
@@ -138,6 +162,9 @@ ar:{other:"English",code:"ar-EG",help:"مساعدة",nesw:["شمال","شرق","
  retry:"حدّث موقعي",refreshing:"جارٍ تحديث موقعك…",done:"تم تحديث موقعك.",install:"أضف شَطْر إلى الشاشة الرئيسية",q:n=>`القبلة ${n}°`,km:n=>`${n} كم إلى مكة`,err:n=>`هامش البوصلة ${n}°`,ready:"جاهز بلا إنترنت",close:"تم",
  calH:"لقراءة أدق",cal:["أمسك الهاتف مستويًا.","ابتعد عن المعادن والسيارات والأغطية المغناطيسية.","حرّك الهاتف في الهواء على شكل الرقم 8 بالإنجليزية عدة مرات."],
  insH:"أضفه إلى شاشتك الرئيسية",ios:["افتح هذه الصفحة في Safari.","اضغط زر المشاركة.","اختر «إضافة إلى الشاشة الرئيسية»."],and:["افتح قائمة المتصفح.","اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."],insEnd:"افتحه من الأيقونة مرة واحدة وأنت متصل، وبعدها يعمل بلا إنترنت.",
+ noc:"لا توجد بوصلة في هذا الهاتف",go:"ابدأ",how:"كيف؟",again:"أعد الضبط",tryAgain:"أعد المحاولة",dirSub:"استدر أنت، ولا تحرّك الهاتف",dirSay:"القبلة باتجاه السهم",at:t=>`حسب الساعة ${t}`,none2:"لا شمس ولا قمر الآن",waitSub:"نحتاج إلى أحدهما لتحديد الاتجاه",retryAt:"جرّب مرة أخرى",north:(n,d)=>`إن كنت تعرف جهة الشمال، فالقبلة على زاوية ${n}° منه، نحو ${d}.`,
+ sun:{title:"حدّد القبلة بالشمس",steps:["ضع الهاتف مستويًا في الشمس، وأوقف قلمًا عند أعلاه.","أدر الهاتف حتى يمر ظل القلم على الخط في منتصف الشاشة.","لا تحرّك الهاتف. السهم يشير إلى القبلة."],tip:"لا تنظر إلى الشمس مباشرة",say:"ضع الظل على الخط",sub:"أوقف قلمًا عند أعلى الهاتف، وأدر الهاتف",ok:"الظل على الخط",unseen:"لا أرى الشمس",approx:"اتجاه تقريبي بالشمس",over:"الشمس فوقك تقريبًا",overSub:"الظل قصير الآن، ولا يكفي لتحديد الاتجاه",up:"جرّب بالشمس",hid:"لا ترى الشمس؟",hidSub:"جرّب من نافذة أخرى أو من مكان مفتوح"},
+ moon:{title:"حدّد القبلة بالقمر",steps:["أمسك الهاتف مستويًا، وشاشته إلى الأعلى.","وجّه أعلى الهاتف نحو القمر.","لا تحرّك الهاتف. السهم يشير إلى القبلة."],tip:"يمكنك فعل ذلك من النافذة",say:"وجّه الهاتف نحو القمر",sub:"اجعل أعلى الهاتف باتجاه القمر تمامًا",ok:"الهاتف نحو القمر",unseen:"لا أرى القمر",approx:"اتجاه تقريبي بالقمر",over:"القمر فوقك تقريبًا",overSub:"انتظر حتى يميل، ليكون الاتجاه أوضح",up:"جرّب بالقمر",notUp:"القمر لم يظهر بعد",hid:"لا ترى القمر؟",hidSub:"جرّب من نافذة أخرى أو من مكان مفتوح"},
  prH:"خصوصيتك",pr:"يُحسب الاتجاه على هاتفك. لا نرسل موقعك إلى أي جهة. بلا حساب ولا إعلانات ولا تتبّع."},
 en:{other:"العربية",code:"en",help:"Help",nesw:["N","E","S","W"],dial:"Compass showing the Qibla direction",
  dirs:["north","north-east","east","south-east","south","south-west","west","north-west"],
@@ -152,6 +179,9 @@ en:{other:"العربية",code:"en",help:"Help",nesw:["N","E","S","W"],dial:"Co
  retry:"Update my location",refreshing:"Updating your location…",done:"Location updated.",install:"Add شَطْر to your Home Screen",q:n=>`Qibla ${n}°`,km:n=>`${n} km to Makkah`,err:n=>`Compass within ${n}°`,ready:"Ready offline",close:"Done",
  calH:"For a better reading",cal:["Hold the phone flat.","Move away from metal, cars and magnetic cases.","Wave the phone in a figure 8 a few times."],
  insH:"Add it to your Home Screen",ios:["Open this page in Safari.","Tap the Share button.","Choose Add to Home Screen."],and:["Open the browser menu.","Choose Add to Home screen or Install app."],insEnd:"Open it from the icon once while online. After that it works offline.",
+ noc:"This phone has no compass",go:"Start",how:"How?",again:"Line up again",tryAgain:"Try again",dirSub:"Turn yourself, not the phone",dirSay:"The Qibla is where the arrow points",at:t=>`Using the time ${t}`,none2:"No sun or moon right now",waitSub:"One of them is needed to find the direction",retryAt:"Try again at",north:(n,d)=>`If you know where north is, the Qibla is ${n}° clockwise from it, to the ${d}.`,
+ sun:{title:"Find the Qibla with the sun",steps:["Lay the phone flat in sunlight and stand a pen at its top edge.","Turn the phone until the pen's shadow runs along the line down the screen.","Don't move the phone. The arrow points to the Qibla."],tip:"Never look straight at the sun",say:"Put the shadow on the line",sub:"Stand a pen at the top edge, then turn the phone",ok:"The shadow is on the line",unseen:"I can't see the sun",approx:"Approximate, by the sun",over:"The sun is almost overhead",overSub:"The shadow is too short to show a direction",up:"Try the sun at",hid:"Can't see the sun?",hidSub:"Try another window or an open place"},
+ moon:{title:"Find the Qibla with the moon",steps:["Hold the phone flat, with the screen facing up.","Point the top of the phone at the moon.","Don't move the phone. The arrow points to the Qibla."],tip:"You can do this from a window",say:"Point the phone at the moon",sub:"Aim the top edge straight at the moon",ok:"It points at the moon",unseen:"I can't see the moon",approx:"Approximate, by the moon",over:"The moon is almost overhead",overSub:"Wait until it is lower, for a clearer direction",up:"Try the moon at",notUp:"The moon isn't up yet",hid:"Can't see the moon?",hidSub:"Try another window or an open place"},
  prH:"Your privacy",pr:"The direction is worked out on your phone. Your location is never sent anywhere. No account, ads or tracking."}};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let lang=store.get("shatr-lang")==="en"?"en":"ar",L=T[lang];
@@ -213,7 +243,82 @@ async function startCompass(tap){
 /* One tap asks for both permissions */
 function begin(){const c=needTap||!locating;if(c)startCompass(true);if(!locating)locate()}
 
+/* Sun and moon: a stand-in for phones with no compass. Worked out here from place and time, with no internet. */
+const ICON={sun:`<g fill="currentColor" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle r="9" stroke="none"/><path d="M0-15.5V-20" transform="rotate(0)"/><path d="M0-15.5V-20" transform="rotate(45)"/><path d="M0-15.5V-20" transform="rotate(90)"/><path d="M0-15.5V-20" transform="rotate(135)"/><path d="M0-15.5V-20" transform="rotate(180)"/><path d="M0-15.5V-20" transform="rotate(225)"/><path d="M0-15.5V-20" transform="rotate(270)"/><path d="M0-15.5V-20" transform="rotate(315)"/></g>`,moon:`<path d="M5-17A17.5 17.5 0 1 0 17 6A14 14 0 0 1 5-17Z" fill="currentColor"/>`},DRAW={"sun": ["<svg viewBox=\"0 0 140 150\" aria-hidden=\"true\"><g transform=\"translate(114 26) scale(0.75)\" color=\"#ffd84d\"><g fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\"><circle r=\"9\" stroke=\"none\"/><path d=\"M0-15.5V-20\" transform=\"rotate(0)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(45)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(90)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(135)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(180)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(225)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(270)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(315)\"/></g></g><g transform=\"translate(64 95)\"><rect x=\"-27\" y=\"-46\" width=\"54\" height=\"92\" rx=\"9\" fill=\"#191714\" stroke=\"#f6f1e6\" stroke-width=\"2.5\"/><path d=\"M-3.5-50V-69L0-75 3.5-69V-50Z\" fill=\"#d8ab45\"/></g></svg>", "<svg viewBox=\"0 0 140 150\" aria-hidden=\"true\"><g transform=\"translate(70 13) scale(0.55)\" color=\"#ffd84d\"><g fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\"><circle r=\"9\" stroke=\"none\"/><path d=\"M0-15.5V-20\" transform=\"rotate(0)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(45)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(90)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(135)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(180)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(225)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(270)\"/><path d=\"M0-15.5V-20\" transform=\"rotate(315)\"/></g></g><g transform=\"translate(70 100)\"><rect x=\"-27\" y=\"-46\" width=\"54\" height=\"92\" rx=\"9\" fill=\"#191714\" stroke=\"#f6f1e6\" stroke-width=\"2.5\"/><path d=\"M0-50V22\" stroke=\"#8d8469\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M0-40V40\" stroke=\"#ffd84d\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M-3.5-50V-69L0-75 3.5-69V-50Z\" fill=\"#d8ab45\"/></g></svg>", "<svg viewBox=\"0 0 140 150\" aria-hidden=\"true\"><g transform=\"translate(70 75)\"><rect x=\"-27\" y=\"-46\" width=\"54\" height=\"92\" rx=\"9\" fill=\"#191714\" stroke=\"#f6f1e6\" stroke-width=\"2.5\"/><g transform=\"rotate(ANG)\"><path d=\"M0 14V-22M0-34l-9 14h18z\" fill=\"#d8ab45\" stroke=\"#d8ab45\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g></g></svg>"], "moon": ["<svg viewBox=\"0 0 140 150\" aria-hidden=\"true\"><g transform=\"translate(112 28) scale(0.7)\" color=\"#e6ecfa\"><path d=\"M5-17A17.5 17.5 0 1 0 17 6A14 14 0 0 1 5-17Z\" fill=\"currentColor\"/></g><g transform=\"translate(62 88)\"><rect x=\"-27\" y=\"-46\" width=\"54\" height=\"92\" rx=\"9\" fill=\"#191714\" stroke=\"#f6f1e6\" stroke-width=\"2.5\"/></g></svg>", "<svg viewBox=\"0 0 140 150\" aria-hidden=\"true\"><g transform=\"translate(70 20) scale(0.7)\" color=\"#e6ecfa\"><path d=\"M5-17A17.5 17.5 0 1 0 17 6A14 14 0 0 1 5-17Z\" fill=\"currentColor\"/></g><g transform=\"translate(70 93)\"><rect x=\"-27\" y=\"-46\" width=\"54\" height=\"92\" rx=\"9\" fill=\"#191714\" stroke=\"#f6f1e6\" stroke-width=\"2.5\"/><path d=\"M0 26V-16\" stroke=\"#e6ecfa\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><path d=\"M0-36l-9 16h18z\" fill=\"#e6ecfa\"/></g></svg>", "<svg viewBox=\"0 0 140 150\" aria-hidden=\"true\"><g transform=\"translate(70 75)\"><rect x=\"-27\" y=\"-46\" width=\"54\" height=\"92\" rx=\"9\" fill=\"#191714\" stroke=\"#f6f1e6\" stroke-width=\"2.5\"/><g transform=\"rotate(ANG)\"><path d=\"M0 14V-22M0-34l-9 14h18z\" fill=\"#d8ab45\" stroke=\"#d8ab45\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g></g></svg>"]};
+function sky(lat,lon,ms){
+  const d=ms/864e5-10957.5,T=d/36525,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),e=23.439-.013*T;
+  const g=357.529+.98560028*d,ls=280.459+.98564736*d+1.915*sn(g)+.02*sn(2*g);
+  const lm=218.32+481267.881*T+6.29*sn(135+477198.87*T)-1.27*sn(259.3-413335.36*T)+.66*sn(235.7+890534.22*T)+.21*sn(269.9+954397.74*T)-.19*sn(357.5+35999.05*T)-.11*sn(186.5+966404.03*T);
+  const bm=5.13*sn(93.3+483202.02*T)+.28*sn(228.2+960400.89*T)-.28*sn(318.3+6003.15*T)-.17*sn(217.6-407332.21*T);
+  const st=280.46061837+360.98564736629*d+lon;
+  const at=(l,b,px)=>{
+    const ra=Math.atan2(sn(l)*cs(e)-Math.tan(b*R)*sn(e),cs(l))/R,dc=Math.asin(sn(b)*cs(e)+cs(b)*sn(e)*sn(l))/R,h=st-ra;
+    const alt=Math.asin(sn(lat)*sn(dc)+cs(lat)*cs(dc)*cs(h))/R;
+    return{az:mod(Math.atan2(-sn(h),Math.tan(dc*R)*cs(lat)-sn(lat)*cs(h))/R),alt:alt-px*cs(alt)};
+  };
+  return{sun:at(ls,0,0),moon:at(lm,bm,.95),lit:(1-cs(bm)*cs(lm-ls))/2};
+}
+const LOW=5,HIGH=70;
+const usable=(k,p)=>p[k].alt>=LOW&&p[k].alt<=HIGH&&(k==="sun"||(p.sun.alt<LOW&&p.lit>=.08));
+function nextUp(ms,skip){
+  for(let t=ms;t<ms+3*864e5;t+=12e4){const p=sky(pos.lat,pos.lon,t);for(const k of["sun","moon"])if(k!==skip&&usable(k,p))return{k,t}}
+  return null;
+}
+let step="align",body=null,skip=null,next=null,nextKey="";
+const clock=t=>{const o={hour:"numeric",minute:"2-digit"};if(t-Date.now()>864e5)o.weekday="long";const x=new Date(t).toLocaleString(L.code,o);return lang==="ar"?x.replace(/ص$/,"صباحًا").replace(/م$/,"مساءً"):x};
+const skyMode=()=>phone&&!!Q&&asked&&!gotCompass&&!needTap&&!refused;
+function skyClass(mode,k){
+  const c=document.body.classList;
+  c.toggle("sky",mode==="align"||mode==="done");for(const m of["align","done","wait"])c.toggle(m,mode===m);
+  c.toggle("usesun",!!mode&&k==="sun");c.toggle("usemoon",!!mode&&k==="moon");c.toggle("sun",mode==="done"&&k==="sun");c.toggle("moon",mode==="done"&&k==="moon");
+  $("dialsvg").setAttribute("viewBox",mode==="align"||mode==="done"?"0 -82 400 486":"0 -28 400 432");
+  if(mode)for(const id of["skyicon","bigicon"]){const el=$(id);if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=ICON[k];el.setAttribute("class",k[0])}}
+}
+function openGuide(k){
+  const p=sky(pos.lat,pos.lon,Date.now())[k];
+  set($("guidewhy"),L.noc);set($("guidetitle"),L[k].title);set($("guidetip"),L[k].tip);set($("guidego"),L.go);
+  $("guidesteps").innerHTML=L[k].steps.map((x,i)=>`<li>${DRAW[k][i].replace("ANG",Math.round(diff(Q.bearing-p.az)))}<p><b>${num(i+1)}</b>${x}</p></li>`).join("");
+  store.set("shatr-guide-"+k,1);$("guide").showModal();$("guide").scrollTop=0;
+}
+function renderSky(){
+  const now=Date.now(),p=sky(pos.lat,pos.lon,now),k=["sun","moon"].find(x=>x!==skip&&usable(x,p))||null;
+  if(k!==body){body=k;step="align"}
+  document.body.classList.remove("ok");aligned=false;
+  const stale=!fresh&&!refreshing?L.saved(age(pos.t||now))+" "+(locErr?L[locErr]:L.updating):"";
+  let S,U,btn,note=Date.now()-doneAt<3000?L.done:stale,info;
+  if(k){
+    skyClass(step,k);
+    $("dial").setAttribute("transform",`rotate(${-p[k].az} 200 200)`);
+    if(step==="done"){S=L.dirSay;U=L.dirSub;btn=L.again;info=[L[k].approx,clock(now),L.q(num(Q.bearing%360)),L.km(num(Q.km))]}
+    else{S=L[k].say;U=L[k].sub;btn=L[k].ok;info=[L.at(clock(now)),offline&&L.ready];
+      if(!store.get("shatr-guide-"+k)&&!$("sheet").open&&!$("guide").open)openGuide(k)}
+    set($("unseen"),L[k].unseen);set($("how"),L.how);
+  }else{
+    const key=skip+"|"+Math.floor(now/6e4)+pos.lat+pos.lon;if(key!==nextKey){nextKey=key;next=nextUp(now,skip)}
+    const over=["sun","moon"].find(x=>x!==skip&&p[x].alt>HIGH&&(x==="sun"||(p.sun.alt<LOW&&p.lit>=.08)));
+    const icon=skip||over||(next?next.k:"sun");skyClass("wait",icon);
+    if(skip){S=L[skip].hid;U=L[skip].hidSub}else if(over){S=L[over].over;U=L[over].overSub}else{S=next&&next.k==="moon"?L.moon.notUp:L.none2;U=L.waitSub}
+    set($("whenlab"),next?(over&&next.k===over?L.retryAt:L[next.k].up):"");set($("whentime"),next?clock(next.t):"");$("when").hidden=!next;
+    btn=skip?L.tryAgain:"";if(!note)note=L.north(num(Q.bearing%360),L.dirs[Math.round(Q.bearing/45)%8]);
+    info=[L.km(num(Q.km)),offline&&L.ready];
+  }
+  set($("say"),S);set($("sub"),U);set($("note"),note);set($("start"),btn);$("start").hidden=!btn;
+  $("skylinks").hidden=!(k&&step==="align");
+  $("retry").hidden=!!k&&step==="align"&&!locErr;set($("retry"),refreshing?L.refreshing:L.retry);$("retry").disabled=refreshing;
+  $("install").hidden=standalone||step!=="done"||!k||!!note||innerHeight<640;
+  set($("info"),info.filter(Boolean).join("  ·  "));
+}
+function skyTap(){
+  if(skip&&!body){skip=null;return render()}
+  step=step==="done"?"align":"done";
+  if(step==="done"){navigator.vibrate?.(60);set($("live"),L.dirSay)}else set($("live"),"");
+  render();
+}
+
+let wasSky=false;
 function render(){
+  if(skyMode()){wasSky=true;return renderSky()}
+  if(wasSky){wasSky=false;body=skip=null;step="align";skyClass(null);$("skylinks").hidden=true;if($("guide").open)$("guide").close();$("dial").setAttribute("transform","rotate(0 200 200)")}
   let note="",S,U="",btn="";
   const live=gotCompass&&Date.now()-lastEvt<4000,weak=acc!==null&&(acc<0||acc>25),was=aligned;aligned=false;
   if(!Q){
@@ -252,20 +357,21 @@ function frame(now){
 }
 
 function openSheet(id){$("sheet").showModal();$("sheet").scrollTop=0;if(id&&$(id))$(id).scrollIntoView()}
-$("help").onclick=()=>openSheet("cal");
+$("help").onclick=()=>{const m=skyMode();$("cal").hidden=m;openSheet(m?"":"cal")};
+$("how").onclick=()=>openGuide(body||"sun");$("unseen").onclick=()=>{skip=body;render()};$("guidego").onclick=()=>$("guide").close();
 $("install").onclick=async()=>{if(installEvt){installEvt.prompt();installEvt=null}else openSheet("ins")};
 $("close").onclick=()=>$("sheet").close();
 $("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
 $("lang").onclick=()=>{const l=lang==="ar"?"en":"ar";store.set("shatr-lang",l);setLang(l)};
 $("retry").onclick=()=>locate(true);
 /* The whole screen is the button, so there's nothing to aim for */
-document.addEventListener("click",e=>{if(e.target.closest("nav,dialog,#retry,#install"))return;if(needTap||!locating)begin()});
+document.addEventListener("click",e=>{if(e.target.closest("nav,dialog,#retry,#install,#skylinks"))return;if(skyMode()){if(e.target.closest("#start"))skyTap();return}if(needTap||!locating)begin()});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e});
-document.addEventListener("visibilitychange",()=>{if(!locating)return;if(!document.hidden)locate();else if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;fresh=false}});
+document.addEventListener("visibilitychange",()=>{if(!locating)return;if(document.hidden){step="align"}if(!document.hidden)locate();else if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;fresh=false}});
 
 setLang(lang);
 const saved=store.get("qibla-pos");
-if(saved&&isFinite(saved.lat)&&isFinite(saved.lon)){setPos(saved,false);locate();startCompass()}
+if(saved&&isFinite(saved.lat)&&isFinite(saved.lon)){setPos({lat:+saved.lat,lon:+saved.lon,t:Number.isFinite(saved.t)?saved.t:Date.now()},false);locate();startCompass()}
 else navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state==="granted"&&!locating){locate();startCompass()}}).catch(()=>{});
 requestAnimationFrame(frame);
 
