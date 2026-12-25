@@ -37,6 +37,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;min-he
 .main{font-weight:700;border-radius:14px;min-height:54px;width:100%;max-width:340px;background:var(--gold);color:var(--on)}
 .link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
+button:disabled{opacity:.75;text-decoration:none;cursor:default}
 [hidden]{display:none!important}
 #note{font-size:15px;max-width:38ch}#note:empty{display:none}
 #info,#note{text-wrap:balance}
@@ -132,7 +133,7 @@ ar:{other:"English",code:"ar-EG",help:"مساعدة",nesw:["شمال","شرق","
  noLoc:"هذا المتصفح لا يدعم تحديد الموقع.",denied:"الوصول إلى الموقع مغلق. اسمح به من إعدادات الهاتف، ثم أعد المحاولة.",noGps:"لا توجد إشارة GPS بعد. اقترب من نافذة أو اخرج، ثم أعد المحاولة.",
  saved:a=>`نستخدم آخر موقع محفوظ (${a}).`,updating:"جارٍ التحديث.",refused:"لم يُسمح باستخدام البوصلة. أغلق التطبيق تمامًا وافتحه من جديد، ثم اختر السماح.",
  none:"لا توجد بوصلة في هذا الجهاز. اعرف جهة الشمال بطريقة أخرى، ثم استخدم الزاوية أعلاه.",
- retry:"أعد تحديد موقعي",install:"أضف شَطْر إلى الشاشة الرئيسية",q:n=>`القبلة ${n}°`,km:n=>`${n} كم إلى مكة`,err:n=>`هامش البوصلة ${n}°`,ready:"جاهز بلا إنترنت",close:"تم",
+ retry:"حدّث موقعي",refreshing:"جارٍ تحديث موقعك…",done:"تم تحديث موقعك.",install:"أضف شَطْر إلى الشاشة الرئيسية",q:n=>`القبلة ${n}°`,km:n=>`${n} كم إلى مكة`,err:n=>`هامش البوصلة ${n}°`,ready:"جاهز بلا إنترنت",close:"تم",
  calH:"لقراءة أدق",cal:["أمسك الهاتف مستويًا.","ابتعد عن المعادن والسيارات والأغطية المغناطيسية.","حرّك الهاتف في الهواء على شكل الرقم 8 بالإنجليزية عدة مرات."],
  insH:"أضفه إلى شاشتك الرئيسية",ios:["افتح هذه الصفحة في Safari.","اضغط زر المشاركة.","اختر «إضافة إلى الشاشة الرئيسية»."],and:["افتح قائمة المتصفح.","اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."],insEnd:"افتحه من الأيقونة مرة واحدة وأنت متصل، وبعدها يعمل بلا إنترنت.",
  prH:"خصوصيتك",pr:"يُحسب الاتجاه على هاتفك. لا نرسل موقعك إلى أي جهة. بلا حساب ولا إعلانات ولا تتبّع."},
@@ -146,7 +147,7 @@ en:{other:"العربية",code:"en",help:"Help",nesw:["N","E","S","W"],dial:"Co
  noLoc:"This browser can't share your location.",denied:"Location is turned off. Allow it in your phone's settings, then try again.",noGps:"No GPS signal yet. Move near a window or outside, then try again.",
  saved:a=>`Using your last saved location (${a}).`,updating:"Updating.",refused:"Compass access was refused. Close the app fully, reopen it, then tap Allow.",
  none:"This device has no compass. Find north another way, then use the angle above.",
- retry:"Find my location again",install:"Add شَطْر to your Home Screen",q:n=>`Qibla ${n}°`,km:n=>`${n} km to Makkah`,err:n=>`Compass within ${n}°`,ready:"Ready offline",close:"Done",
+ retry:"Update my location",refreshing:"Updating your location…",done:"Location updated.",install:"Add شَطْر to your Home Screen",q:n=>`Qibla ${n}°`,km:n=>`${n} km to Makkah`,err:n=>`Compass within ${n}°`,ready:"Ready offline",close:"Done",
  calH:"For a better reading",cal:["Hold the phone flat.","Move away from metal, cars and magnetic cases.","Wave the phone in a figure 8 a few times."],
  insH:"Add it to your Home Screen",ios:["Open this page in Safari.","Tap the Share button.","Choose Add to Home Screen."],and:["Open the browser menu.","Choose Add to Home screen or Install app."],insEnd:"Open it from the icon once while online. After that it works offline.",
  prH:"Your privacy",pr:"The direction is worked out on your phone. Your location is never sent anywhere. No account, ads or tracking."}};
@@ -155,7 +156,7 @@ let lang=store.get("shatr-lang")==="en"?"en":"ar",L=T[lang];
 const num=n=>Math.round(n).toLocaleString(L.code);
 const set=(el,t)=>{if(el.textContent!==t)el.textContent=t};
 
-let pos=null,fresh=false,locErr="",locating=false,Q=null,dec=0,target=null,shown=null,acc=null,flat=true,aligned=false,asked=false,gotCompass=false,refused=false,needTap=false,offline=false,lastEvt=0,watch=null,installEvt=null;
+let pos=null,fresh=false,locErr="",locating=false,Q=null,dec=0,target=null,shown=null,acc=null,flat=true,aligned=false,asked=false,gotCompass=false,refused=false,needTap=false,offline=false,lastEvt=0,watch=null,installEvt=null,refreshing=false,doneAt=0;
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const phone=ios||/Android/.test(navigator.userAgent);
@@ -165,7 +166,7 @@ function setLang(l){
   let t="";for(let a=0;a<360;a+=5){const b=a%30===0;t+=`<line class="tk${b?" b":""}" x1="200" y1="10" x2="200" y2="${b?26:19}" transform="rotate(${a} 200 200)"/>`}
   L.nesw.forEach((c,i)=>t+=`<text class="c${i?"":" n"}" x="200" y="128" transform="rotate(${i*90} 200 200)">${c}</text>`);$("ticks").innerHTML=t;
   $("dialsvg").setAttribute("aria-label",L.dial);
-  $("lang").textContent=L.other;$("lang").lang=l==="ar"?"en":"ar";$("help").textContent=L.help;$("retry").textContent=L.retry;$("install").textContent=L.install;$("close").textContent=L.close;
+  $("lang").textContent=L.other;$("lang").lang=l==="ar"?"en":"ar";$("help").textContent=L.help;$("install").textContent=L.install;$("close").textContent=L.close;
   const li=a=>a.map(x=>`<li>${x}</li>`).join("");
   $("sheetbody").innerHTML=(standalone?"":`<section id="ins"><h2>${L.insH}</h2><ol>${li(ios?L.ios:L.and)}</ol><p>${L.insEnd}</p></section>`)+`<section id="cal"><h2>${L.calH}</h2><ul>${li(L.cal)}</ul></section><h2>${L.prH}</h2><p>${L.pr}</p>`;
   render();
@@ -173,14 +174,15 @@ function setLang(l){
 
 /* Location */
 function setPos(p,isFresh){pos=p;fresh=isFresh;Q=qibla(p.lat,p.lon);dec=declination(p.lat,p.lon);document.body.classList.add("has");$("q").setAttribute("transform",`rotate(${Q.bearing} 200 200)`);render()}
-function locate(){
+function locate(manual){
+  refreshing=manual===true;if(refreshing){fresh=false;doneAt=0}
   if(!navigator.geolocation){locErr="noLoc";return render()}
   if(watch!==null)navigator.geolocation.clearWatch(watch);
   locErr="";locating=true;
   watch=navigator.geolocation.watchPosition(g=>{
     const p={lat:g.coords.latitude,lon:g.coords.longitude,t:Date.now()};
-    locErr="";store.set("qibla-pos",p);setPos(p,true);
-  },e=>{locErr=e.code===1?"denied":"noGps";render()},{enableHighAccuracy:true,maximumAge:60000,timeout:60000});
+    locErr="";if(refreshing){refreshing=false;doneAt=Date.now()}store.set("qibla-pos",p);setPos(p,true);
+  },e=>{refreshing=false;locErr=e.code===1?"denied":"noGps";render()},{enableHighAccuracy:true,maximumAge:refreshing?0:60000,timeout:60000});
   render();
 }
 function age(t){
@@ -227,14 +229,15 @@ function render(){
     note=!flat?L.flat:weak?L.weak:"";
   }
   if(!btn&&needTap&&Q)btn=L.compass;
-  if(!note&&pos&&!fresh)note=L.saved(age(pos.t||Date.now()))+" "+(locErr?L[locErr]:L.updating);
+  if(Date.now()-doneAt<3000)note=L.done;
+  if(!note&&pos&&!fresh&&!refreshing)note=L.saved(age(pos.t||Date.now()))+" "+(locErr?L[locErr]:L.updating);
   else if(!note&&locErr)note=L[locErr];
   if(Q&&refused&&needTap)note=L.refused;
   if(!note&&Q&&asked&&!gotCompass&&!needTap)note=L.none;
   set($("say"),S);set($("sub"),U);set($("note"),note);
   set($("start"),btn);$("start").hidden=!btn;
   document.body.classList.toggle("ok",aligned);
-  $("retry").hidden=!locErr;
+  $("retry").hidden=!locErr&&!(Q&&locating);set($("retry"),refreshing?L.refreshing:L.retry);$("retry").disabled=refreshing;
   $("install").hidden=standalone||!phone||!!locErr||!!note||!!btn||!Q;
   set($("info"),[Q&&L.q(num(Q.bearing%360)),Q&&L.km(num(Q.km)),live&&acc>0&&!weak&&L.err(num(acc)),offline&&L.ready].filter(Boolean).slice(0,4).join("  ·  "));
 }
@@ -252,7 +255,7 @@ $("install").onclick=async()=>{if(installEvt){installEvt.prompt();installEvt=nul
 $("close").onclick=()=>$("sheet").close();
 $("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
 $("lang").onclick=()=>{const l=lang==="ar"?"en":"ar";store.set("shatr-lang",l);setLang(l)};
-$("retry").onclick=locate;
+$("retry").onclick=()=>locate(true);
 /* The whole screen is the button, so there's nothing to aim for */
 document.addEventListener("click",e=>{if(e.target.closest("nav,dialog,#retry,#install"))return;if(needTap||!locating)begin()});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e});

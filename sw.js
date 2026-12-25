@@ -1,5 +1,5 @@
 // Change this version whenever you edit the app, so phones pick up the new files.
-const CACHE = "shatr-v5";
+const CACHE = "shatr-v6";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable.png"];
 self.addEventListener("install", e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
